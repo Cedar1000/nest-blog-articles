@@ -52,18 +52,11 @@ export class AuthService {
   }
 
   async updateUserArticles(payload: { count: number; userId: string }) {
-    console.log({ payload });
     const { userId, count } = payload;
 
-    const test = await this.userModel.findById(userId);
-
-    console.log({ test });
-
-    const user = await this.userModel.findByIdAndUpdate(userId, {
+    await this.userModel.findByIdAndUpdate(userId, {
       articleCount: count,
     });
-
-    console.log({ user });
   }
 
   async getUsersByIds(ids: string[]) {
